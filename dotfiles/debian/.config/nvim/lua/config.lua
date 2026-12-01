@@ -46,29 +46,3 @@ vim.api.nvim_create_autocmd('FileType', {
 		end)
 	end,
 })
-
--- Fix every indent on save, for all filetypes
-vim.api.nvim_create_autocmd('BufWritePre', {
-	pattern = '*',
-	callback = function(ev)
-		if not vim.bo[ev.buf].modifiable or vim.bo[ev.buf].buftype ~= '' then return end
-		local view = vim.fn.winsaveview()
-		vim.cmd('silent! keepjumps normal! gg=G')
-		vim.fn.winrestview(view)
-	end,
-})
-
--- Clipboard
-vim.g.clipboard = {
-	name = 'OSC 52',
-	copy = {
-		['+'] = require('vim.ui.clipboard.osc52').copy('+'),
-		['*'] = require('vim.ui.clipboard.osc52').copy('*'),
-	},
-	paste = {
-		['+'] = require('vim.ui.clipboard.osc52').paste('+'),
-		['*'] = require('vim.ui.clipboard.osc52').paste('*'),
-	},
-}
-vim.opt.clipboard = 'unnamedplus'
-
