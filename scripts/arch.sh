@@ -15,8 +15,8 @@ sudo pacman -S --noconfirm --needed pipewire-{alsa,audio,jack,pulse} \
 wireplumber
 
 # 3. Networking & Connectivity
-sudo pacman -S --noconfirm --needed networkmanager inetutils openssh \
-reflector bluez{,-utils} git wget curl
+sudo pacman -S --noconfirm --needed networkmanager nm-connection-editor iw \
+ethtool dnsmasq nmap inetutils openssh reflector bluez{,-utils} git wget curl
 
 # 4. Misc Utilities & Fonts
 sudo pacman -S --noconfirm --needed flatpak pacman-contrib bash-completion \
