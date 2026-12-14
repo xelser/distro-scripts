@@ -51,9 +51,8 @@ fi
 
 # --- Docker ---
 if [ -f /usr/bin/docker ]; then
-	alias dockerclean="docker system prune -af --volumes"
 	alias dockercompose="docker compose up -d --remove-orphans"
-	alias dockerupdate="docker compose pull && dockercompose && dockerclean"
+	alias dockerclean="docker system prune -af --volumes"
 fi
 
 # =============================================================================
